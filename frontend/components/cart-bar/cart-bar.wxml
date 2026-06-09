@@ -1,0 +1,24 @@
+<view class="cart-bar">
+  <view class="cart-left" bindtap="onTapCart">
+    <view class="cart-icon-wrap {{totalCount > 0 ? 'has-item' : ''}}">
+      <text class="cart-icon-text">🛒</text>
+      <view class="cart-badge" wx:if="{{totalCount > 0}}">{{totalCount}}</view>
+    </view>
+    <view class="cart-price" wx:if="{{totalCount > 0}}">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{totalPrice}}</text>
+    </view>
+    <view class="cart-empty" wx:else>
+      <text>未选购商品</text>
+    </view>
+  </view>
+  <view class="cart-right">
+    <view
+      class="settle-btn {{canSettle ? 'active' : 'disabled'}}"
+      bindtap="onTapSettle"
+    >
+      <text wx:if="{{canSettle}}">去结算</text>
+      <text wx:else>还差¥{{diffPrice}}起送</text>
+    </view>
+  </view>
+</view>

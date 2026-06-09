@@ -1,0 +1,17 @@
+<view class="shop-card">
+  <image class="shop-image" src="{{shop.image}}" mode="aspectFill"></image>
+  <view class="shop-info">
+    <view class="shop-name">{{shop.name}}</view>
+    <view class="shop-meta">
+      <text class="shop-rating">★ {{shop.rating}}</text>
+      <text class="shop-sales">月售{{shop.monthly_sales}}</text>
+    </view>
+    <view class="shop-delivery">
+      <text class="delivery-fee">配送费¥{{shop.delivery_fee}}</text>
+      <text class="min-price">起送¥{{shop.min_price}}</text>
+    </view>
+    <view class="shop-time">
+      <text>约{{shop.delivery_time}}分钟</text>
+    </view>
+  </view>
+</view>

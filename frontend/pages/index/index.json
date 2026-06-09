@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "美味外卖",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "shop-card": "/components/shop-card/shop-card"
+  }
+}

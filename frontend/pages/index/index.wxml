@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <icon type="search" size="14" color="#999"></icon>
+      <input
+        class="search-input"
+        placeholder="搜索商家"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <icon wx:if="{{keyword}}" type="clear" size="14" bindtap="onClearSearch"></icon>
+    </view>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="category-item {{activeCategoryId === item.id ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onCategoryTap"
+    >
+      <view class="category-name">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="shop-list">
+    <shop-card wx:for="{{shops}}" wx:key="id" shop="{{item}}" />
+
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="loading-tip" wx:if="{{noMore && shops.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+    <view class="empty-state" wx:if="{{!loading && shops.length === 0}}">
+      <text class="empty-text">暂无商家</text>
+    </view>
+  </view>
+</view>
