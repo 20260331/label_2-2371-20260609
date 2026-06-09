@@ -1,4 +1,32 @@
 const app = getApp();
+const auth = require('./auth.js');
+
+let isRedirecting = false;
+
+const handleUnauthorized = () => {
+  if (isRedirecting) {
+    return;
+  }
+  isRedirecting = true;
+
+  auth.clearLoginState();
+
+  const pages = getCurrentPages();
+  const currentPage = pages[pages.length - 1];
+  if (currentPage && currentPage.route === 'pages/login/login') {
+    isRedirecting = false;
+    return;
+  }
+
+  wx.navigateTo({
+    url: '/pages/login/login',
+    complete() {
+      setTimeout(() => {
+        isRedirecting = false;
+      }, 500);
+    }
+  });
+};
 
 const request = (url, method = 'GET', data = {}) => {
   return new Promise((resolve, reject) => {
@@ -11,17 +39,11 @@ const request = (url, method = 'GET', data = {}) => {
         'Authorization': app.globalData.token ? 'Bearer ' + app.globalData.token : ''
       },
       success(res) {
-        if (res.statusCode === 200) {
-          if (res.data.code === 401) {
-            wx.removeStorageSync('token');
-            wx.removeStorageSync('userInfo');
-            app.globalData.token = '';
-            app.globalData.userInfo = null;
-            wx.navigateTo({ url: '/pages/login/login' });
-            reject(new Error('未授权'));
-          } else {
-            resolve(res.data);
-          }
+        if (res.statusCode === 401 || (res.data && res.data.code === 401)) {
+          handleUnauthorized();
+          reject(new Error('未授权'));
+        } else if (res.statusCode === 200) {
+          resolve(res.data);
         } else {
           reject(new Error('请求失败'));
         }
