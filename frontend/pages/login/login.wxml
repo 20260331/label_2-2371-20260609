@@ -1,0 +1,42 @@
+<view class="login-container">
+  <view class="logo-section">
+    <view class="logo">🍜</view>
+    <view class="app-name">美味外卖</view>
+    <view class="app-slogan">登录后享受更多服务</view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <input
+        class="form-input"
+        placeholder="请输入用户名"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+        maxlength="20"
+      />
+    </view>
+    <view class="form-item">
+      <input
+        class="form-input"
+        placeholder="请输入密码"
+        password
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        maxlength="20"
+      />
+    </view>
+
+    <button
+      class="login-btn {{canLogin ? '' : 'login-btn-disabled'}}"
+      bindtap="onLogin"
+      disabled="{{!canLogin || loading}}"
+      loading="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+
+    <view class="tip-section">
+      <text class="tip-text">测试账号：user1 / 123456</text>
+    </view>
+  </view>
+</view>
