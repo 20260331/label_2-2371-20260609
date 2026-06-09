@@ -6,7 +6,7 @@ module.exports = {
   },
   checkLogin() {
     if (!this.isLoggedIn()) {
-      wx.navigateTo({ url: '/pages/login/login' });
+      wx.reLaunch({ url: '/pages/login/login' });
       return false;
     }
     return true;
