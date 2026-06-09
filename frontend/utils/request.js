@@ -1,5 +1,22 @@
 const app = getApp();
 
+let isRedirectingToLogin = false;
+
+const handleUnauthorized = () => {
+  wx.removeStorageSync('token');
+  wx.removeStorageSync('userInfo');
+  app.globalData.token = '';
+  app.globalData.userInfo = null;
+  if (isRedirectingToLogin) return;
+  isRedirectingToLogin = true;
+  wx.reLaunch({
+    url: '/pages/login/login',
+    complete() {
+      isRedirectingToLogin = false;
+    }
+  });
+};
+
 const request = (url, method = 'GET', data = {}) => {
   return new Promise((resolve, reject) => {
     wx.request({
@@ -11,17 +28,13 @@ const request = (url, method = 'GET', data = {}) => {
         'Authorization': app.globalData.token ? 'Bearer ' + app.globalData.token : ''
       },
       success(res) {
+        if (res.statusCode === 401 || (res.data && res.data.code === 401)) {
+          handleUnauthorized();
+          reject(new Error('未授权'));
+          return;
+        }
         if (res.statusCode === 200) {
-          if (res.data.code === 401) {
-            wx.removeStorageSync('token');
-            wx.removeStorageSync('userInfo');
-            app.globalData.token = '';
-            app.globalData.userInfo = null;
-            wx.navigateTo({ url: '/pages/login/login' });
-            reject(new Error('未授权'));
-          } else {
-            resolve(res.data);
-          }
+          resolve(res.data);
         } else {
           reject(new Error('请求失败'));
         }
