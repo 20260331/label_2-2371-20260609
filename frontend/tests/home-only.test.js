@@ -11,10 +11,11 @@ const homeConfigPath = path.join(frontendDir, 'pages', 'index', 'index.json');
 const shopCardScriptPath = path.join(frontendDir, 'components', 'shop-card', 'shop-card.js');
 const shopCardTemplatePath = path.join(frontendDir, 'components', 'shop-card', 'shop-card.wxml');
 
-test('frontend app only keeps the home page', () => {
+test('frontend app keeps home as first (default) page plus login', () => {
   const appConfig = JSON.parse(fs.readFileSync(appConfigPath, 'utf8'));
 
-  assert.deepEqual(appConfig.pages, ['pages/index/index']);
+  assert.equal(appConfig.pages[0], 'pages/index/index', 'home page must be the first/default entry');
+  assert.ok(appConfig.pages.includes('pages/login/login'), 'login page must be registered');
   assert.equal(appConfig.tabBar, undefined);
 });
 

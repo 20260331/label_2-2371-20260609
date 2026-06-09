@@ -1,0 +1,21 @@
+<view class="login-container">
+  <view class="logo-section">
+    <view class="logo-text">美味外卖</view>
+    <view class="logo-subtitle">登录享受美食</view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <input class="form-input" placeholder="请输入用户名" value="{{username}}" bindinput="onUsernameInput" />
+    </view>
+    <view class="form-item">
+      <input class="form-input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+
+    <button class="login-btn" bindtap="onLogin" loading="{{loading}}">{{isRegister ? '注册' : '登录'}}</button>
+    
+    <view class="switch-mode" bindtap="toggleMode">
+      {{isRegister ? '已有账号？去登录' : '没有账号？去注册'}}
+    </view>
+  </view>
+</view>

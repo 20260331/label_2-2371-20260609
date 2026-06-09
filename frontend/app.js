@@ -10,6 +10,8 @@ App({
     if (token) {
       this.globalData.token = token;
       this.globalData.userInfo = userInfo;
+    } else {
+      wx.reLaunch({ url: '/pages/login/login' });
     }
   }
 });
