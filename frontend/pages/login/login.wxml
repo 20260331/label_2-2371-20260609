@@ -1,0 +1,8 @@
+<view class="login-page">
+  <view class="logo">美味外卖</view>
+  <view class="form">
+    <input class="input" placeholder="请输入用户名" value="{{username}}" bindinput="onUsernameInput" />
+    <input class="input" placeholder="请输入密码" password value="{{password}}" bindinput="onPasswordInput" />
+    <button class="btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onLogin">登 录</button>
+  </view>
+</view>
