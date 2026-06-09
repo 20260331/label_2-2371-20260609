@@ -1,0 +1,47 @@
+<view class="login-container">
+  <view class="login-header">
+    <text class="login-title">美味外卖</text>
+    <text class="login-subtitle">欢迎回来</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <input
+        class="form-input"
+        placeholder="请输入用户名"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+    <view class="form-item">
+      <input
+        class="form-input"
+        placeholder="请输入密码"
+        password="{{true}}"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <button
+      class="btn-primary login-btn"
+      disabled="{{loading || !username || !password}}"
+      bindtap="onLogin"
+    >
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+
+    <view class="switch-mode" bindtap="onSwitchMode">
+      <text>{{isRegister ? '已有账号？去登录' : '没有账号？去注册'}}</text>
+    </view>
+
+    <view wx:if="{{isRegister}}" class="form-item">
+      <input
+        class="form-input"
+        placeholder="请输入昵称（选填）"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+  </view>
+</view>
